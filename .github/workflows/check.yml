@@ -1,0 +1,38 @@
+# Checks every extension against the server: builds the server's data editor at SERVER_REF and runs `ext lint` on each folder
+# (the manifest and its server range, the rows, the scripts' dry run; no database needed).
+name: check
+
+on:
+  push:
+  pull_request:
+
+env:
+  # The server version this branch targets: main until the server's v0.4.0 tag, then that tag (or the latest v0.4.x).
+  SERVER_REF: main
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: byyako/shaiya-afterglow
+          ref: ${{ env.SERVER_REF }}
+          path: server
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+      - name: build the data editor
+        run: cargo build --release -p data-editor --manifest-path server/Cargo.toml
+      - name: lint every extension
+        run: |
+          status=0
+          for dir in */; do
+            [ -f "$dir/extension.toml" ] || continue
+            [ -f "$dir/README.md" ] || { echo "::error::$dir has no README.md"; status=1; }
+            echo "== $dir"
+            server/target/release/data-editor ext lint "$dir" || status=1
+          done
+          exit $status

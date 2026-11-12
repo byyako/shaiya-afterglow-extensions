@@ -1,0 +1,64 @@
+format = 1
+name = "golden-hunt"
+version = "1.0.1"
+server = ">=0.4.0, <0.5.0"
+title = "Golden monster hunt"
+description = "Now and then a rare monster appears at a random spot; hints narrow down where it is, and the first player to kill it wins a prize."
+license = "MIT"
+api = 1
+scripts = ["main.lua"]
+
+[options.spots]
+type = "strings"
+default = ["2,330,727", "2,478,1066", "2,232,1117", "2,378,982", "2,445,855", "2,254,790"]
+doc = "Where a golden monster may appear, as map,x,z (the default spots are spawn areas of Reikeuseu, map 2)."
+
+[options.mobs]
+type = "strings"
+default = ["2110=Jardo", "2112=Asina"]
+doc = "The monsters a hunt picks from, as id=Name (the name is what the notices say)."
+
+[options.map_names]
+type = "strings"
+default = ["2=Reikeuseu"]
+doc = "Map names for the notices, as id=Name; a map not listed is called by its number."
+
+[options.every_minutes]
+type = "integer"
+default = 30
+min = 1
+max = 1440
+doc = "Minutes between two hunts (a hunt still running is not interrupted)."
+
+[options.minutes]
+type = "integer"
+default = 10
+min = 1
+max = 60
+doc = "How long a golden monster stays before it escapes."
+
+[options.min_players]
+type = "integer"
+default = 1
+min = 0
+max = 5000
+doc = "The players online a hunt needs to start on the timer (0: always)."
+
+[options.gold]
+type = "integer"
+default = 500000
+min = 0
+max = 2000000000
+doc = "Gold for the player who kills it."
+
+[options.item]
+type = "string"
+default = ""
+doc = "An item for the player who kills it, as type/type_id; empty for none."
+
+[options.item_count]
+type = "integer"
+default = 1
+min = 1
+max = 255
+doc = "How many of item."
